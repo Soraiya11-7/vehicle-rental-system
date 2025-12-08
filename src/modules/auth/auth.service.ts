@@ -30,7 +30,7 @@ const signupUser = async (payload: Record<string, unknown>) => {
     `INSERT INTO users(name, email, password, phone, role) VALUES($1, $2, $3, $4, $5) RETURNING id, name, email, phone, role`,
     [name, email, hashedPass, phone, role]
   );
-  delete result.rows[0].password;
+  // delete result.rows[0].password;
   return result;
 };
 

@@ -42,7 +42,7 @@ const auth = (...roles: UserRole[]) => {
       }
 
       next();
-    } catch (error: any) {
+    } catch (err: any) {
       return res.status(401).json({
         success: false,
         message: "Invalid or expired token",

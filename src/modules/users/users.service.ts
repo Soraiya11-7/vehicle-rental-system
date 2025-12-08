@@ -8,11 +8,11 @@ const getUser = async () => {
     SELECT id, name, email, phone, role FROM users
     `);
     return result;
-  } catch (error: any) {
+  } catch (err: any) {
     throw {
       statusCode: 500,
       message: 'Database operation failed',
-      errors: `Failed to retrieve users: ${error.message}`
+      errors: `Failed to retrieve users: ${err.message}`
     };
   }
 };

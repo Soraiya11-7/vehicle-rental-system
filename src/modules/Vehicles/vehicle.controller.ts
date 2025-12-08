@@ -49,7 +49,7 @@ const singleVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
-        error: "Vehicle not found with the given id"
+        errors: "Vehicle not found with the given id"
       });
     } else {
      res.status(200).json({
@@ -74,7 +74,7 @@ const updateVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
-        error: "Vehicle not found with the given id"
+        errors: "Vehicle not found with the given id"
       });
     } else {
       res.status(200).json({
@@ -97,7 +97,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
-        error: "Vehicle not found with the given id"
+        errors: "Vehicle not found with the given id"
       });
     } else {
       res.status(200).json({

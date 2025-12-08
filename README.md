@@ -3,11 +3,10 @@
 
 ## 📊 Project Overview
 
+A modular **Node.js + TypeScript** backend for managing vehicles, users, authentication, and bookings, built with **PostgreSQL** as the relational database for data persistence and integrity.
+
 
 🚀 **Live URL:** : [Vehicle Rental System](https://vehicle-rental-system-black.vercel.app/)
-
-
-A modular **Node.js + TypeScript** backend for managing vehicles, users, authentication, and bookings, built with **PostgreSQL** as the relational database for data persistence and integrity.
 
 ---
 ## 📖 Table of Contents
@@ -17,6 +16,7 @@ A modular **Node.js + TypeScript** backend for managing vehicles, users, authent
 - [Configuration](#configuration)
 - [Project Structure](#project-structure)
 - [Usage](#usage)
+- [API Endpoints](#api-endpoints)
 - [Live Demo](#live-demo)
 
 ---
@@ -93,10 +93,10 @@ Before installing and running the project, ensure you have the following install
 
 ```sh
 # Clone the repository
-git clone https://github.com/Soraiya11-7/MediCamp-client.git
+git clone https://github.com/Soraiya11-7/vehicle-rental-system
 
 # Navigate to the project directory
-cd MediCamp-client
+cd vehicle-rental-system
 ```
 2. **Install dependencies**
 
@@ -201,6 +201,53 @@ To authenticate:
 1. Register a user via `api/v1/auth/signup`  
 2. Login via `api/v1/auth/signin`  
 
+---
+
+## API Endpoints
+
+### 🔐 Authentication
+
+| Method | Endpoint                | Access | Description                       |
+|--------|-------------------------|--------|-----------------------------------|
+| POST   | `/api/v1/auth/signup`   | Public | Register new user account        |
+| POST   | `/api/v1/auth/signin`   | Public | Login and receive JWT token      |
+
+### 🚗 Vehicles
+
+| Method | Endpoint                      | Access     | Description                                                              |
+|--------|-------------------------------|------------|--------------------------------------------------------------------------|
+| POST   | `/api/v1/vehicles`            | Admin only | Add new vehicle with details                                            |
+| GET    | `/api/v1/vehicles`            | Public     | View all vehicles in the system                                         |
+| GET    | `/api/v1/vehicles/:vehicleId` | Public     | View specific vehicle details                                           |
+| PUT    | `/api/v1/vehicles/:vehicleId` | Admin only | Update vehicle details, price or status                                 |
+| DELETE | `/api/v1/vehicles/:vehicleId` | Admin only | Delete vehicle (only if no active bookings)                             |
+
+### 👥 Users
+
+| Method | Endpoint                | Access            | Description                                                              |
+|--------|-------------------------|-------------------|--------------------------------------------------------------------------|
+| GET    | `/api/v1/users`         | Admin only        | View all users in the system                                            |
+| PUT    | `/api/v1/users/:userId` | Admin or Own      | Admin: Update any user<br>Customer: Update own profile only             |
+| DELETE | `/api/v1/users/:userId` | Admin only        | Delete user (only if no active bookings)                                |
+
+### 📅 Bookings
+
+| Method | Endpoint                      | Access           | Description                                                              |
+|--------|-------------------------------|------------------|--------------------------------------------------------------------------|
+| POST   | `/api/v1/bookings`            | Customer or Admin| Create booking with dates<br>• Validates vehicle availability<br>• Calculates total price<br>• Updates vehicle status to "booked" |
+| GET    | `/api/v1/bookings`            | Role-based       | Admin: View all bookings<br>Customer: View own bookings only            |
+| PUT    | `/api/v1/bookings/:bookingId` | Role-based       | Customer: Cancel booking (before start date)<br>Admin: Mark as "returned"<br>System: Auto-mark as "returned" when period ends |
+
+---
+
+### 🔑 Access Levels
+- **Public**: No authentication required
+- **Customer**: Requires valid JWT token (customer role)
+- **Admin**: Requires valid JWT token (admin role)
+- **Role-based**: Access varies by user role
+- **Admin or Own**: Admin can access all, customers can only access their own data
+
+---
 ## 🌍 Live Demo & Repository
 
 ### 🚀 Live URL

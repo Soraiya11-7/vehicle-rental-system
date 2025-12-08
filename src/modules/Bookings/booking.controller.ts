@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { bookingServices } from "./booking.service";
 import { UserRole } from "../../types";
+import { handleControllerError } from "../../utils/handleControllerError";
 
 
 const addBooking = async (req: Request, res: Response) => {
@@ -13,11 +14,7 @@ const addBooking = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (err: any) {
-    console.log(err);
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 
@@ -26,7 +23,8 @@ const showBooking = async (req: Request, res: Response) => {
     if (!req.user) {
       return res.status(401).json({
         success: false,
-        message: 'Unauthorized'
+        message: 'Unauthorized',
+        errors: 'Authentication token missing or invalid.'
       });
     }
 
@@ -48,10 +46,7 @@ const showBooking = async (req: Request, res: Response) => {
     });
 
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+  handleControllerError(res, err);
   }
 };
 
@@ -72,7 +67,7 @@ const updateBooking = async (req: Request, res: Response) => {
     if (status === 'cancelled' && userData.role === 'customer') {
       message = "Booking cancelled successfully";
     }
-    if (status === 'returned') {
+    if (status === 'returned' && userData.role === 'admin') {
       message = "Booking marked as returned. Vehicle is now available";
     }
 
@@ -83,11 +78,7 @@ const updateBooking = async (req: Request, res: Response) => {
       });
   
   } catch (err: any) {
-    const statusCode = err instanceof Error && (err as any).statusCode ? (err as any).statusCode : 500;
-    res.status(statusCode).json({
-      success: false,
-      message: err.message,
-    });
+   handleControllerError(res,err);
   }
 };
 

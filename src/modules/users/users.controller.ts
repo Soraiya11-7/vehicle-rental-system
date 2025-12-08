@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { userServices } from "./users.service";
 import { JwtPayload } from "jsonwebtoken";
+import { handleControllerError } from "../../utils/handleControllerError";
 
 
 const getUser = async (req: Request, res: Response) => {
@@ -13,10 +14,7 @@ const getUser = async (req: Request, res: Response) => {
       data: result.rows,
     });
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+     handleControllerError(res, err);
   }
 };
 
@@ -31,7 +29,8 @@ const updateUser = async (req: Request, res: Response) => {
     if (result.rows.length === 0) {
       res.status(404).json({
         success: false,
-        message: "User not found",
+        message: "Update failed",
+        errors: "User not found with the given id"
       });
     } else {
       res.status(200).json({
@@ -41,11 +40,7 @@ const updateUser = async (req: Request, res: Response) => {
       });
     }
   } catch (err: any) {
-    const statusCode = err instanceof Error && (err as any).statusCode ? (err as any).statusCode : 500;
-    res.status(statusCode).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 
@@ -58,6 +53,7 @@ const deleteUser = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "User not found",
+        errors: "User not found with the given id"
       });
     } else {
       res.status(200).json({
@@ -66,10 +62,7 @@ const deleteUser = async (req: Request, res: Response) => {
       });
     }
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 

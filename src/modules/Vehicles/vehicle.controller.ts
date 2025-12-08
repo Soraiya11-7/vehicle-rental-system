@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { vehicleServices } from "./vehicle.service";
+import { handleControllerError } from "../../utils/handleControllerError";
 
 
 const addVehicle = async (req: Request, res: Response) => {
@@ -12,11 +13,7 @@ const addVehicle = async (req: Request, res: Response) => {
       data: result.rows[0],
     });
   } catch (err: any) {
-    console.log(err);
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 
@@ -39,11 +36,7 @@ const allVehicle = async (req: Request, res: Response) => {
     }
    
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-       data: [],
-    });
+    handleControllerError(res,err);
   }
 };
 
@@ -56,6 +49,7 @@ const singleVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
+        error: "Vehicle not found with the given id"
       });
     } else {
      res.status(200).json({
@@ -66,10 +60,7 @@ const singleVehicle = async (req: Request, res: Response) => {
     }
       
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+  handleControllerError(res, err);
   }
 };
 
@@ -83,6 +74,7 @@ const updateVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
+        error: "Vehicle not found with the given id"
       });
     } else {
       res.status(200).json({
@@ -92,11 +84,7 @@ const updateVehicle = async (req: Request, res: Response) => {
       });
     }
   } catch (err: any) {
-    const statusCode = err instanceof Error && (err as any).statusCode ? (err as any).statusCode : 500;
-    res.status(statusCode).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 
@@ -109,6 +97,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "Vehicle not found",
+        error: "Vehicle not found with the given id"
       });
     } else {
       res.status(200).json({
@@ -117,10 +106,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       });
     }
   } catch (err: any) {
-    res.status(500).json({
-      success: false,
-      message: err.message,
-    });
+    handleControllerError(res, err);
   }
 };
 export const vehicleControllers = {
